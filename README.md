@@ -1,17 +1,37 @@
-# live_shop
+# abia
 
-A new Flutter project.
+Application d'annonces locales : **vente, location et services**.
 
-## Getting Started
+## État actuel
 
-This project is a starting point for a Flutter application.
+Premier écran fonctionnel : liste d'annonces avec recherche textuelle et filtre par catégorie. Les annonces affichées sont des données de démonstration (`lib/features/listings/data/sample_listings.dart`).
 
-A few resources to get you started if this is your first Flutter project:
+## Structure du code
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+lib/
+├── main.dart                     # point d'entrée
+├── app.dart                      # MaterialApp et thème global
+├── core/
+│   └── theme/app_theme.dart      # palette et thème Material 3
+└── features/
+    └── listings/
+        ├── data/                 # sources de données (actuellement fictives)
+        ├── domain/               # modèles : Listing, ListingCategory
+        └── presentation/         # écran et widgets de la feature
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Commandes utiles
+
+```bash
+flutter pub get
+flutter run
+flutter analyze
+flutter test
+```
+
+## Identifiants
+
+- Package Dart : `abia`
+- Android : `com.example.abia` (à remplacer avant publication)
+- iOS : `com.example.abia` (à remplacer avant publication)

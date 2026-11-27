@@ -1,11 +1,11 @@
 {
-    "name": "live_shop",
-    "short_name": "live_shop",
+    "name": "Abia",
+    "short_name": "Abia",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Application d'annonces locales : vente, location et services.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

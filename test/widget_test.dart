@@ -1,30 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:abia/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:live_shop/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('affiche la liste des annonces', (WidgetTester tester) async {
+    await tester.pumpWidget(const AbiaApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Annonces à proximité'), findsOneWidget);
+    expect(find.text('Vélo de ville'), findsOneWidget);
+    expect(find.text('Appartement meublé'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('filtre les annonces par catégorie', (WidgetTester tester) async {
+    await tester.pumpWidget(const AbiaApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilterChip, 'Services'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vélo de ville'), findsNothing);
+    expect(find.text('Cours de soutien'), findsOneWidget);
+  });
+
+  testWidgets('filtre les annonces par recherche', (WidgetTester tester) async {
+    await tester.pumpWidget(const AbiaApp());
+
+    await tester.enterText(find.byType(TextField), 'vélo');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vélo de ville'), findsOneWidget);
+    expect(find.text('Appartement meublé'), findsNothing);
   });
 }
