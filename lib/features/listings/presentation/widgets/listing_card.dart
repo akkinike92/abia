@@ -34,6 +34,23 @@ class ListingCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (listing.imageUrl != null) ...[
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  listing.imageUrl!,
+                  height: 140,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(
+                    height: 140,
+                    color: theme.colorScheme.surfaceContainerHighest,
+                    child: const Icon(Icons.image_not_supported_outlined),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 8),
             Text(listing.title, style: theme.textTheme.titleLarge),
             const SizedBox(height: 4),

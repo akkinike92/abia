@@ -8,6 +8,7 @@ class Listing {
     required this.price,
     required this.location,
     required this.category,
+    this.imageUrl,
   });
 
   final String id;
@@ -16,11 +17,12 @@ class Listing {
   final double price;
   final String location;
   final ListingCategory category;
+  final String? imageUrl;
 
   String get priceLabel {
     final value = price == price.roundToDouble()
         ? price.toStringAsFixed(0)
         : price.toStringAsFixed(2);
-    return '$value €';
+    return '$value XAF';
   }
 }

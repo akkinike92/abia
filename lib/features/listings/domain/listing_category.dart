@@ -6,4 +6,11 @@ extension ListingCategoryLabel on ListingCategory {
         ListingCategory.rental => 'Location',
         ListingCategory.service => 'Services',
       };
+
+  /// Valeur attendue par le filtre `type` de l'API Laravel.
+  String get apiValue => switch (this) {
+        ListingCategory.sale => 'sale',
+        ListingCategory.rental => 'rental',
+        ListingCategory.service => 'service',
+      };
 }
